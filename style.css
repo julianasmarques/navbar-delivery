@@ -1,0 +1,95 @@
+/* Zerando margens padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Estilo base da Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #000000; /* Alterado para preto */
+    padding: 15px 30px;
+    color: white;
+    position: relative;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Lista de links na horizontal (Desktop) */
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #f5f6fa;
+}
+
+/* Estilo do botão hambúrguer (Escondido no Desktop) */
+.menu-icon {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    border-radius: 2px;
+}
+
+/* Regras de Responsividade (Mobile) */
+@media (max-width: 768px) {
+    /* Mostra o ícone do menu */
+    .menu-icon {
+        display: flex;
+    }
+
+    /* Esconde a lista horizontal e a transforma em menu suspenso */
+    .nav-links {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #000000; /* Alterado para preto também no menu mobile */
+        text-align: center;
+        padding: 15px 0;
+        box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Classe que o JavaScript vai adicionar para mostrar o menu */
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+}
